@@ -1,0 +1,249 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f7f6; /* Light, clean background */
+    overflow: hidden;
+    position: relative;
+    color: #333;
+}
+
+/* Animated Background Shapes */
+.bg-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 20s infinite alternate;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background-color: #e0f2fe; /* Light blue */
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 500px;
+    height: 500px;
+    background-color: #f3e8ff; /* Light purple */
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.shape-3 {
+    width: 300px;
+    height: 300px;
+    background-color: #ecfccb; /* Light green */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(50px, 50px) scale(1.1);
+    }
+}
+
+/* Glassmorphism Panel */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    padding: 4rem 3rem;
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo */
+.logo-wrapper {
+    margin-bottom: 2rem;
+}
+
+.main-logo {
+    max-width: 100%;
+    height: auto;
+    max-height: 280px; /* Increased from 180px */
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+}
+
+/* Text Styles */
+.coming-soon-text {
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff, #ff0000);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow 4s linear infinite;
+}
+
+@keyframes rainbow {
+    to { background-position: 200% center; }
+}
+
+.slogan-text {
+    color: #4a5568;
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+}
+
+/* Icons Section */
+.icon-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.icon-item {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    font-size: 2rem;
+    color: #718096; /* Default gray */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.custom-svg-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    transition: all 0.4s ease;
+}
+
+/* Hover Effects */
+.icon-item:hover {
+    transform: translateY(-10px) scale(1.1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Specific Icon Hover Colors */
+/* PCB: Dark Green */
+.icon-pcb:hover {
+    color: #006400;
+    border-color: #006400;
+    background: #f0fcf0;
+}
+
+/* Microcontroller: Dark Blue */
+.icon-mcu:hover {
+    color: #00008B;
+    border-color: #00008B;
+    background: #f0f4ff;
+}
+
+/* Simulink: Dark Yellow */
+.icon-simulink:hover {
+    color: #B8860B;
+    border-color: #B8860B;
+    background: #fffdf0;
+}
+
+/* Drone & Rocket: Dark Red */
+.icon-drone-rocket:hover {
+    color: #8B0000;
+    border-color: #8B0000;
+    background: #fff0f0;
+}
+.icon-drone-rocket:hover .custom-svg-icon {
+    fill: #8B0000;
+}
+
+/* Footer */
+.site-footer {
+    position: absolute;
+    bottom: 2rem;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #64748b;
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    z-index: 10;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .coming-soon-text {
+        font-size: 2.5rem;
+    }
+    
+    .slogan-text {
+        font-size: 1.1rem;
+    }
+    
+    .icon-group {
+        gap: 1rem;
+    }
+    
+    .icon-item {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .custom-svg-icon {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+    
+    .glass-panel {
+        padding: 3rem 2rem;
+    }
+}
